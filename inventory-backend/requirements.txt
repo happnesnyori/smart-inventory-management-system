@@ -1,0 +1,19 @@
+# Core framework
+Django==6.1.4
+djangorestframework==3.18.3
+
+# Authentication (JWT)
+djangorestframework_simplejwt==5.5.1
+PyJWT==2.15.1
+
+# Cross-Origin requests (React frontend)
+django-cors-headers==4.9.0
+
+# PostgreSQL database adapter
+psycopg==3.3.9
+psycopg-binary==3.3.9
+
+# Dependencies
+asgiref==3.13.0
+sqlparse==0.6.1
+tzdata==2026.6
