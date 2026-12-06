@@ -8,6 +8,7 @@ import {
   ShoppingCart,
   BarChart3,
   Settings,
+  FileText,
 } from 'lucide-react'
 
 const links = [
@@ -16,6 +17,7 @@ const links = [
   { to: '/categories', label: 'Categories', icon: Tags },
   { to: '/stock', label: 'Stock', icon: Boxes },
   { to: '/suppliers', label: 'Suppliers', icon: Truck },
+  { to: '/purchases', label: 'Purchases', icon: FileText },
   { to: '/sales', label: 'Sales', icon: ShoppingCart },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
   { to: '/settings', label: 'Settings', icon: Settings },

@@ -1,11 +1,25 @@
 from django.db import models
 
 
+def product_image_path(instance, filename):
+    return f'products/{instance.sku}/{filename}'
+
+
+def category_image_path(instance, filename):
+    return f'categories/{instance.name}/{filename}'
+
+
 class Category(models.Model):
 
     name = models.CharField(max_length=100, unique=True)
 
     description = models.TextField(
+        blank=True,
+        null=True
+    )
+
+    image = models.ImageField(
+        upload_to=category_image_path,
         blank=True,
         null=True
     )
@@ -32,6 +46,12 @@ class Product(models.Model):
     )
 
     description = models.TextField(
+        blank=True,
+        null=True
+    )
+
+    image = models.ImageField(
+        upload_to=product_image_path,
         blank=True,
         null=True
     )
