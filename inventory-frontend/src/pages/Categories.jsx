@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Edit, Trash2, Loader2 } from 'lucide-react';
+import { Plus, Edit, Trash2, Loader2, Eye } from 'lucide-react';
 import api from '../services/api';
 
 export default function Categories() {
@@ -54,7 +54,7 @@ export default function Categories() {
               <th>Name</th>
               <th>Description</th>
               <th>Products</th>
-              <th style={{ width: 100 }}>Actions</th>
+              <th style={{ width: 120 }}>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -88,14 +88,23 @@ export default function Categories() {
                     )}
                   </td>
                   <td>
-                    <Link to={`/categories/${c.id}/edit`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                    <Link to={`/categories/${c.id}`} style={{ color: 'inherit', textDecoration: 'none', fontWeight: 500 }}>
                       {c.name}
                     </Link>
                   </td>
                   <td>{c.description || '—'}</td>
-                  <td>{c.product_count ?? '—'}</td>
+                  <td>
+                    <span className="badge badge-success">{c.product_count ?? 0} products</span>
+                  </td>
                   <td>
                     <div style={{ display: 'flex', gap: 8 }}>
+                      <Link
+                        to={`/categories/${c.id}`}
+                        className="btn btn-sm btn-secondary"
+                        title="View Products"
+                      >
+                        <Eye size={14} />
+                      </Link>
                       <Link
                         to={`/categories/${c.id}/edit`}
                         className="btn btn-sm btn-secondary"

@@ -79,7 +79,11 @@ export default function StockManagement() {
                   <tr key={s.id}>
                     <td>{s.name}</td>
                     <td>{s.sku}</td>
-                    <td>{s.quantity}</td>
+                    <td>
+                      {s.selling_method === 'MULTIPLE'
+                        ? `${s.quantity} ${s.base_unit || 'units'} (${Math.floor(s.quantity / (s.purchase_to_base_factor || 1))} ${s.purchase_unit || 'units'})`
+                        : `${s.quantity} ${s.unit || ''}`}
+                    </td>
                     <td>{s.reorder_level ?? '—'}</td>
                     <td>
                       <span className={`badge ${low ? 'badge-danger' : 'badge-success'}`}>

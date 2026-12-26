@@ -18,6 +18,7 @@ import Products from './pages/Products';
 import ProductForm from './pages/ProductForm';
 import Categories from './pages/Categories';
 import CategoryForm from './pages/CategoryForm';
+import CategoryDetail from './pages/CategoryDetail';
 import StockManagement from './pages/StockManagement';
 import StockAdjustmentForm from './pages/StockAdjustmentForm';
 import Suppliers from './pages/Suppliers';
@@ -81,6 +82,7 @@ export default function App() {
 
           <Route path="/categories" element={<Categories />} />
           <Route path="/categories/add" element={<CategoryForm />} />
+          <Route path="/categories/:id" element={<CategoryDetail />} />
           <Route path="/categories/:id/edit" element={<CategoryForm />} />
 
           <Route path="/stock" element={<StockManagement />} />

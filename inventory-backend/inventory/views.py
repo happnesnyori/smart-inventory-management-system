@@ -55,15 +55,38 @@ class DashboardStatsView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        low_stock = Product.objects.filter(
-            quantity__lte=F('reorder_level')
-        ).count()
+        try:
+            products_count = Product.objects.count()
+        except Exception:
+            products_count = 0
+
+        try:
+            categories_count = Category.objects.count()
+        except Exception:
+            categories_count = 0
+
+        try:
+            low_stock = Product.objects.filter(
+                quantity__lte=F('reorder_level')
+            ).count()
+        except Exception:
+            low_stock = 0
+
+        try:
+            sales_count = Sale.objects.count()
+        except Exception:
+            sales_count = 0
+
+        try:
+            purchases_count = Purchase.objects.count()
+        except Exception:
+            purchases_count = 0
 
         return Response({
-            'products': Product.objects.count(),
-            'categories': Category.objects.count(),
-            'stock': Product.objects.count(),
-            'sales': Sale.objects.count(),
-            'purchases': Purchase.objects.count(),
+            'products': products_count,
+            'categories': categories_count,
+            'stock': products_count,
+            'sales': sales_count,
+            'purchases': purchases_count,
             'low_stock': low_stock,
         })

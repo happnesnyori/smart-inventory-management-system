@@ -87,7 +87,7 @@ export default function Purchases() {
                   </td>
                   <td>{p.supplier_name || '—'}</td>
                   <td>{new Date(p.purchase_date).toLocaleDateString()}</td>
-                  <td>${p.total_amount}</td>
+                  <td>{`TZS ${Number(p.total_amount).toLocaleString('en-TZ')}`}</td>
                   <td>
                     <div style={{ display: 'flex', gap: 8 }}>
                       <Link

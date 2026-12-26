@@ -1,23 +1,36 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Edit, Trash2, Loader2, Image as ImageIcon } from 'lucide-react';
+import { Plus, Edit, Trash2, Loader2, Filter, X } from 'lucide-react';
 import api from '../services/api';
 
 export default function Products() {
   const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [categoryFilter, setCategoryFilter] = useState('');
 
   const fetchProducts = () => {
+    const url = categoryFilter
+      ? `/products/products/?category=${categoryFilter}`
+      : '/products/products/';
     api
-      .get('/products/products/')
+      .get(url)
       .then(({ data }) => setProducts(data.results ?? data))
       .catch(() => setProducts([]))
       .finally(() => setLoading(false));
   };
 
+  const fetchCategories = () => {
+    api
+      .get('/products/categories/')
+      .then(({ data }) => setCategories(data.results ?? data))
+      .catch(() => setCategories([]));
+  };
+
   useEffect(() => {
     fetchProducts();
-  }, []);
+    fetchCategories();
+  }, [categoryFilter]);
 
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this product?')) return;
@@ -28,6 +41,8 @@ export default function Products() {
       alert('Failed to delete product');
     }
   };
+
+  const clearFilter = () => setCategoryFilter('');
 
   return (
     <div>
@@ -46,6 +61,43 @@ export default function Products() {
           <Plus size={16} style={{ marginRight: 6 }} /> Add Product
         </Link>
       </div>
+
+      <div className="card" style={{ marginBottom: 20, padding: 16 }}>
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 500 }}>
+            <Filter size={16} /> Filter by Category:
+          </label>
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            style={{
+              padding: '8px 12px',
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius)',
+              backgroundColor: 'var(--color-bg)',
+              color: 'var(--color-text)',
+              minWidth: 200,
+            }}
+          >
+            <option value="">All Categories</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+          {categoryFilter && (
+            <button
+              className="btn btn-sm btn-secondary"
+              onClick={clearFilter}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+            >
+              <X size={14} /> Clear
+            </button>
+          )}
+        </div>
+      </div>
+
       <div className="card">
         <table className="table">
           <thead>
@@ -96,8 +148,12 @@ export default function Products() {
                   </td>
                   <td>{p.sku}</td>
                   <td>{p.category_name || '—'}</td>
-                  <td>${p.selling_price}</td>
-                  <td>{p.quantity}</td>
+                  <td>{`TZS ${Number(p.selling_price).toLocaleString('en-TZ')}`}</td>
+                  <td>
+                    {p.selling_method === 'MULTIPLE'
+                      ? `${p.quantity} ${p.base_unit || 'units'} (${Math.floor(p.quantity / (p.purchase_to_base_factor || 1))} ${p.purchase_unit || 'units'})`
+                      : `${p.quantity} ${p.unit || ''}`}
+                  </td>
                   <td>
                     <div style={{ display: 'flex', gap: 8 }}>
                       <Link

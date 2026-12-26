@@ -87,7 +87,7 @@ export default function Sales() {
                   </td>
                   <td>{s.customer_name || 'Walk-in'}</td>
                   <td>{new Date(s.sale_date).toLocaleDateString()}</td>
-                  <td>${s.total_amount}</td>
+                  <td>{`TZS ${Number(s.total_amount).toLocaleString('en-TZ')}`}</td>
                   <td>
                     <div style={{ display: 'flex', gap: 8 }}>
                       <Link

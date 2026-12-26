@@ -61,7 +61,19 @@ class PurchaseItem(models.Model):
     )
 
     quantity = models.PositiveIntegerField(
-        validators=[MinValueValidator(1)]
+        validators=[MinValueValidator(1)],
+        help_text='Quantity in purchase unit'
+    )
+
+    purchase_unit = models.CharField(
+        max_length=50,
+        blank=True,
+        help_text='Snapshot of the purchase unit used'
+    )
+
+    quantity_in_base_unit = models.PositiveIntegerField(
+        default=0,
+        help_text='Converted quantity in base unit'
     )
 
     unit_cost = models.DecimalField(
@@ -129,7 +141,19 @@ class SaleItem(models.Model):
     )
 
     quantity = models.PositiveIntegerField(
-        validators=[MinValueValidator(1)]
+        validators=[MinValueValidator(1)],
+        help_text='Quantity in selling unit'
+    )
+
+    selling_unit = models.CharField(
+        max_length=50,
+        blank=True,
+        help_text='Snapshot of the selling unit used'
+    )
+
+    quantity_in_base_unit = models.PositiveIntegerField(
+        default=0,
+        help_text='Converted quantity in base unit'
     )
 
     unit_price = models.DecimalField(

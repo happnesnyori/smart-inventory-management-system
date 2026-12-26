@@ -73,13 +73,9 @@ export default function CategoryForm() {
       });
 
       if (isEditing) {
-        await api.put(`/products/categories/${id}/`, formDataToSend, {
-          headers: { 'Content-Type': 'multipart/form-data' },
-        });
+        await api.put(`/products/categories/${id}/`, formDataToSend);
       } else {
-        await api.post('/products/categories/', formDataToSend, {
-          headers: { 'Content-Type': 'multipart/form-data' },
-        });
+        await api.post('/products/categories/', formDataToSend);
       }
       navigate('/categories');
     } catch (err) {

@@ -13,8 +13,8 @@ import {
 
 const links = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/products', label: 'Products', icon: Package },
   { to: '/categories', label: 'Categories', icon: Tags },
+  { to: '/products', label: 'Products', icon: Package },
   { to: '/stock', label: 'Stock', icon: Boxes },
   { to: '/suppliers', label: 'Suppliers', icon: Truck },
   { to: '/purchases', label: 'Purchases', icon: FileText },
